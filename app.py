@@ -7,8 +7,8 @@ print(data[0])
 
 # Create a function that will take the data from the JSON file and you will iterate through the list of pokemon and print each pokemons name.
 def name(data):
-    for i in range(data):
-        print(data[i]["name"])
+    for pokemon in data:
+        print(pokemon["name"])
 
 # Add a language choice feature and print the pokemons name based on the user input 
 print("english, japanese, chinese, french")
@@ -36,7 +36,7 @@ def search():
 
     
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
-def get_pokemon(data):
+def get_pokemon(search):
     for i in range(data):
         if search == data[i]:
             return get_pokemon
@@ -49,7 +49,7 @@ import json
 
 def get_moves(poke):
     x = get_pokemon(poke)
+    type = print(data[x]["type"])
+    if type == data["moves"]:
+        print(data["moves"])
 
-i = int(input("Select a number: "))
-print(data[i]["name"]["english"])
-print(data[i]["type"])
