@@ -9,36 +9,38 @@ print(data[0])
 def name(data):
     for pokemon in data:
         print(pokemon["name"])
-
+name(data)
 # Add a language choice feature and print the pokemons name based on the user input 
 print("english, japanese, chinese, french")
 language = input("Select a language above: ").lower()
+for pokemon in data:
+    if language == "english":
+        print(pokemon["name"]["english"])
+    elif language == "japanese":
+        print(pokemon["name"]["japanese"])
+    elif language == "chinese":
+        print(pokemon["name"]["chinese"])
+    elif language == "french":
+        print(pokemon["name"]["french"])
+    else:
+        print("You did not type a valid language")
+        language = input("Select a language above: ").lower()
 
-if language == "english":
-    print(data[0]["name"]["english"])
-elif language == "japanese":
-    print(data[0]["name"]["japanese"])
-elif language == "chinese":
-    print(data[0]["name"]["chinese"])
-elif language == "french":
-    print(data[0]["name"]["french"])
-else: 
-    print("You did not type a valid language")
 # Develop a function that creates a new list of pokemon based on the type the user searched for. If no pokemon was found of that yype inform the user
-search = input("Search for a pokemon: ")
-def search():
+search = input("Search for a pokemon type: ")
+def type():
     searched = []
-    if search == data["name"]:
+    if search in type:
         print(search)
         searched.append(search)
     else:
         print("No pokemon was found")
+type()
 
-    
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
 def get_pokemon(search):
-    for i in range(data):
-        if search == data[i]:
+    for pokemon in data:
+        if search in pokemon:
             return get_pokemon
         else:
             print("No pokemon was found")
