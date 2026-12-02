@@ -28,16 +28,17 @@ for pokemon in data:
 
 # Develop a function that creates a new list of pokemon based on the type the user searched for. If no pokemon was found of that yype inform the user
 search = input("Search for a pokemon type: ")
-def type():
+def type(data):
     searched = []
     if search in type:
         print(search)
         searched.append(search)
     else:
         print("No pokemon was found")
-type()
+type(data)
 
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
+search_poke = input("Search for a pokemon: ")
 def get_pokemon(search):
     for pokemon in data:
         if search in pokemon:
