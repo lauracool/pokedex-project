@@ -37,9 +37,9 @@ def type(data):
         if searched == []:
             print("No pokemon was found")
             search = input("Search for a pokemon type: ")
-        else:
-            for search in searched:
-                print(pokemon["name"]["english"])
+        
+    for search in searched:
+        print(pokemon["name"]["english"])
 type(data)
 
 #Develop a function to find all pokemon matching the name the user searched for. Ex. if "Char" return Charmander, Charmeleon and Charizard. Make the user aware if no pokemon was found. 
@@ -54,11 +54,12 @@ def get_pokemon(data):
             match = False
             print("No pokemon was found")
             search_poke = input("Search for a pokemon: ")
-
+get_pokemon(data)
 
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
 import json
-moves_file = open()
+moves_file = open("./moves.json", encoding="utf8")
+ 
 def get_moves(poke):
     x = get_pokemon(poke)
     type = print(data[x]["type"])
