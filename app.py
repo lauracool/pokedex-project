@@ -48,7 +48,8 @@ def get_pokemon(data):
     search_poke = input("Search for a pokemon: ")
     match = False
     for pokemon in data:
-        if search_poke in pokemon:
+        if search_poke in pokemon["name"]:
+            print(pokemon["name"]["english"])
             match = True
         else:
             match = False
@@ -59,10 +60,11 @@ get_pokemon(data)
 #Based on user input, show all moves that a pokemon could learn based on their type. For example, if Charizard is fire/fyling, show all fire and flying moves. HINT import the moves.json file too!
 import json
 moves_file = open("./moves.json", encoding="utf8")
- 
-def get_moves(poke):
-    x = get_pokemon(poke)
-    type = print(data[x]["type"])
-    if type == data["moves"]:
-        print(data["moves"])
+moves = json.load(moves_file)
+
+def get_moves(data):
+    moves_type = input("Enter a pokemon type: ")
+    for type in moves:
+        if moves_type in moves["type"]:
+
 
